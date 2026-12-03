@@ -704,3 +704,93 @@ h2 em {
 .s-right {
   padding-right: calc(var(--pad) + 50px);
 }
+
+/* ---------- Móvil: ajustes finales (van al final para ganar a las reglas generales de arriba) ---------- */
+@media (max-width: 760px) {
+  .nav {
+    padding: 16px var(--pad);
+  }
+  .brand span {
+    font-size: 15px;
+  }
+  .pill {
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    padding: 6px 11px;
+    white-space: nowrap;
+  }
+
+  /* inicio y créditos ocupan todo el ancho (la regla .s de móvil los empujaba a la derecha) */
+  .s-hero,
+  .s-end {
+    align-items: stretch;
+  }
+  .s-right {
+    padding-right: var(--pad);
+  }
+
+  h2 {
+    font-size: clamp(40px, 12vw, 58px);
+  }
+  .s-center h2 {
+    font-size: clamp(36px, 10.5vw, 50px);
+    max-width: none;
+  }
+
+  /* el fondo que separa el texto de la lata va de borde a borde, sin dejar un rectángulo visible */
+  .copy {
+    max-width: none;
+    margin-inline: calc(-1 * var(--pad));
+    padding-inline: var(--pad);
+    background: linear-gradient(to top, var(--bg) 62%, transparent);
+    /* llega hasta el borde inferior de la sección para que no quede una franja de otro tono */
+    margin-bottom: -70px;
+    padding-bottom: 70px;
+  }
+  .s-center .copy {
+    background: none;
+  }
+  .copy p {
+    font-size: 16px;
+    margin-top: 20px;
+  }
+
+  /* las etiquetas de la lata se salían de la pantalla; la lista de abajo ya dice lo mismo */
+  .feature-label {
+    display: none;
+  }
+
+  .marquee {
+    margin-top: 2vh;
+    padding: 12px 0;
+  }
+  .credits {
+    max-width: none;
+    padding-top: 70px;
+    background: linear-gradient(to top, var(--bg) 72%, transparent);
+    margin-bottom: -40px;
+    padding-bottom: 40px;
+  }
+  .back-top {
+    justify-self: stretch;
+  }
+}
+
+/* Teléfonos bajos (p. ej. 360×640): la lata se achica con la altura, así que el texto también */
+@media (max-width: 760px) and (max-height: 720px) {
+  .s {
+    padding-top: 84px;
+  }
+  .s-center h2 {
+    font-size: 32px;
+  }
+  .s-center .eyebrow {
+    margin-bottom: 12px;
+  }
+  .stats li {
+    padding-top: 6px;
+  }
+  .stats b {
+    font-size: 36px;
+  }
+}
