@@ -69,7 +69,8 @@ export function App() {
           <div className="hero-bottom">
             <p className="hero-script">Refrescante por naturaleza</p>
             <div className="hero-hint">
-              <span>Mueve el mouse sobre la flor</span>
+              <span className="only-mouse">Mueve el mouse sobre la flor</span>
+              <span className="only-touch">Arrastra el dedo sobre la flor</span>
               <span className="scroll-cue">
                 Desliza <i />
               </span>
@@ -120,7 +121,8 @@ export function App() {
           <div className="liquid-caption reveal">
             <span className="eyebrow">03 — Burbujas</span>
             <p>
-              Gas fino, flor intensa. <span className="muted">Mueve el mouse rápido y mira cómo reacciona la gota.</span>
+              Gas fino, flor intensa. <span className="muted only-mouse">Mueve el mouse rápido y mira cómo reacciona la gota.</span>
+              <span className="muted only-touch">Desliza rápido y mira cómo reacciona la gota.</span>
             </p>
           </div>
         </section>
