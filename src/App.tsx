@@ -7,7 +7,7 @@ import { FlavorPicker } from './components/FlavorPicker'
 import { useScrollProgress, scrollToSection } from './useScroll'
 import { useAnimations } from './useAnimations'
 import { useStore } from './store'
-import { CREDITS, FLAVORS } from './config'
+import { FLAVORS } from './config'
 
 // La escena 3D (three, drei, postprocesado) se descarga en paralelo mientras corre la pantalla de carga
 const Scene = lazy(() => import('./three/Scene').then((m) => ({ default: m.Scene })))
@@ -55,7 +55,9 @@ export function App() {
           <button onClick={() => scrollToSection(3)}>Burbujas</button>
           <button onClick={() => scrollToSection(4)}>Sabores</button>
         </nav>
-        <span className="pill">Proyecto conceptual</span>
+        <button className="pill" onClick={() => scrollToSection(4)}>
+          Ver sabores
+        </button>
       </header>
 
       <Progress />
@@ -137,7 +139,6 @@ export function App() {
               de <em>jamaica.</em>
             </h2>
             <FlavorPicker />
-            <p className="tiny">Clásica es la lata original. Limón y Jengibre son variaciones de concepto.</p>
           </div>
         </section>
 
@@ -152,21 +153,16 @@ export function App() {
               ))}
             </div>
           </div>
-          <footer className="credits reveal">
+          <footer className="footer-info reveal">
             <div>
-              <span className="eyebrow">Créditos</span>
+              <span className="eyebrow">Jamaica</span>
               <p>
-                Proyecto conceptual de diseño web y 3D. La marca <strong>Jamaica</strong> y el diseño de la lata son de{' '}
-                {CREDITS.brandOwner}, creados como proyecto de la Facultad de Ciencia e Ingeniería en Alimentos y Biotecnología
-                (FCIAB) de la Universidad Técnica de Ambato, y usados con su permiso.
+                Bebida gasificada a base de flor de jamaica, con un toque de canela. <strong>Refrescante por naturaleza.</strong>
               </p>
             </div>
             <div>
-              <span className="eyebrow">Diseño web y 3D</span>
-              <p>
-                {CREDITS.designer} — React, Three.js, React Three Fiber, shaders GLSL. La lata y las partículas se generan en
-                código, sin modelos externos; la etiqueta es el arte original de imprenta.
-              </p>
+              <span className="eyebrow">En cada lata</span>
+              <p>330 ml de agua, flor de jamaica, canela y sacarosa. Sin colorantes ni saborizantes artificiales.</p>
             </div>
             <button className="back-top" onClick={() => scrollToSection(0)}>
               Volver arriba ↑
