@@ -194,6 +194,7 @@ html:not(.has-cursor) .cursor-ring {
   transform-origin: left;
 }
 .pill {
+  transition: background-color 0.3s, color 0.3s;
   font-size: 11px;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -201,6 +202,11 @@ html:not(.has-cursor) .cursor-ring {
   border: 1px solid color-mix(in srgb, var(--cream) 30%, transparent);
   border-radius: 99px;
   backdrop-filter: blur(8px);
+}
+
+.pill:hover {
+  background: var(--cream);
+  color: #1b0a0d;
 }
 
 /* ---------- Progreso ---------- */
@@ -572,7 +578,7 @@ h2 em {
   width: 0.8em;
   height: 0.8em;
 }
-.credits {
+.footer-info {
   display: grid;
   grid-template-columns: 1fr 1fr auto;
   gap: 40px;
@@ -580,12 +586,12 @@ h2 em {
   padding: 0 var(--pad);
   max-width: 62%;
 }
-.credits p {
+.footer-info p {
   font-size: 14px;
   line-height: 1.6;
   color: var(--muted);
 }
-.credits strong {
+.footer-info strong {
   color: var(--cream);
 }
 .back-top {
@@ -665,7 +671,7 @@ h2 em {
   .liquid-caption p {
     text-align: left;
   }
-  .credits {
+  .footer-info {
     grid-template-columns: 1fr;
     max-width: none;
     gap: 22px;
@@ -764,7 +770,7 @@ h2 em {
     margin-top: 2vh;
     padding: 12px 0;
   }
-  .credits {
+  .footer-info {
     max-width: none;
     padding-top: 70px;
     background: linear-gradient(to top, var(--bg) 72%, transparent);

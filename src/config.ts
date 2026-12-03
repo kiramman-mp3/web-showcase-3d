@@ -1,9 +1,3 @@
-// Datos editables del proyecto.
-export const CREDITS = {
-  brandOwner: 'Christian Reyes',
-  designer: 'Johan',
-}
-
 export type Flavor = {
   id: string
   name: string
@@ -15,7 +9,7 @@ export type Flavor = {
   note: string
 }
 
-// Clásica es la de la lata original. Limón y Jengibre son variaciones conceptuales.
+// Sabores de la página: Clásica usa la etiqueta original; Limón y Jengibre, sus variaciones de color.
 export const FLAVORS: Flavor[] = [
   {
     id: 'clasica',
