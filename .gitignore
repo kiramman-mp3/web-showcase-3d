@@ -1,0 +1,5 @@
+node_modules
+dist
+*.tsbuildinfo
+# Instrucciones locales para el asistente: no se versionan
+CLAUDE.md
