@@ -16,6 +16,7 @@ export const live = {
   pSmooth: 0,
   mouseX: 0, // -1..1
   mouseY: 0,
+  mouseActive: 0, // 1 mientras hay un mouse encima o un dedo tocando la pantalla
 }
 
 export const SECTIONS = 6
