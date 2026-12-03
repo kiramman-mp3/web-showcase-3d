@@ -360,7 +360,7 @@ function drawBack(ctx: CanvasRenderingContext2D, bx: number, H: number, bandY: n
   lines.forEach((l, i) => ctx.fillText(l, bx, y + 320 + i * 44))
   ctx.fillStyle = 'rgba(58,42,44,0.55)'
   ctx.font = '500 20px "Inter Variable", Inter, sans-serif'
-  ctx.fillText('DISEÑO CONCEPTUAL · PROYECTO UNIVERSITARIO', bx, bandY - 40)
+  ctx.fillText('CONTENIDO NETO 330 ml', bx, bandY - 40)
   ctx.letterSpacing = '0px'
 }
 
