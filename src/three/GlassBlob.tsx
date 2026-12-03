@@ -76,8 +76,9 @@ export function GlassBlob({ mobile }: { mobile: boolean }) {
     mesh.current.rotation.x = Math.sin(t * 0.3) * 0.2
   })
 
-  const s = mobile ? 0.8 : 1.05
-  const fontSize = Math.min(viewport.width * 0.15, 1.75)
+  const s = mobile ? 0.6 : 1.05
+  // en pantallas angostas la palabra se salía por los lados
+  const fontSize = Math.min(viewport.width * (mobile ? 0.11 : 0.15), 1.75)
 
   return (
     <group ref={group} position={[0, -5, 0]}>

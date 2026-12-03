@@ -202,6 +202,7 @@ export function Particles({ mobile }: { mobile: boolean }) {
   const plane = useMemo(() => new THREE.Plane(new THREE.Vector3(0, 0, 1), 0), [])
   const hit = useMemo(() => new THREE.Vector3(), [])
   const ndc = useMemo(() => new THREE.Vector2(), [])
+  const active = useRef(0)
 
   useFrame((state, dt) => {
     const p = live.pSmooth
@@ -210,7 +211,9 @@ export function Particles({ mobile }: { mobile: boolean }) {
     u.uMorph.value = smooth(0.06, 0.98, p)
     u.uOpacity.value = 1 - smooth(1.12, 1.42, p)
     u.uSize.value = (mobile ? 22 : 30) * Math.min(state.gl.getPixelRatio(), 2) * (size.height / 900)
-    u.uMouseForce.value = 1 - smooth(0.6, 1.1, p)
+    // sin mouse ni dedo encima, el logo queda entero (antes quedaba un hueco en el centro)
+    active.current = THREE.MathUtils.damp(active.current, live.mouseActive, live.mouseActive ? 8 : 2.5, dt)
+    u.uMouseForce.value = (1 - smooth(0.6, 1.1, p)) * active.current
     if (ref.current) {
       ref.current.visible = u.uOpacity.value > 0.001
       ndc.set(live.mouseX, live.mouseY)
