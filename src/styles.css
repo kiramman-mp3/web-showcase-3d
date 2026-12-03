@@ -602,6 +602,22 @@ h2 em {
   color: #1b0a0d;
 }
 
+/* Textos según el tipo de pantalla: con mouse o táctil */
+.only-touch {
+  display: none;
+}
+@media (hover: none) and (pointer: coarse) {
+  .only-mouse {
+    display: none !important;
+  }
+  .only-touch {
+    display: inline;
+  }
+  .muted.only-touch {
+    display: block;
+  }
+}
+
 /* ---------- Móvil ---------- */
 @media (max-width: 760px) {
   .nav-links,
